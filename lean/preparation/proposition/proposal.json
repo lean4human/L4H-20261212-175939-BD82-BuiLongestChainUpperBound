@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d\\ge 1$ be an integer, let $s\\in\\mathbb R^d$ have strictly positive entries, and let $*\\colon\\mathbb R^d\\times\\mathbb R^d\\to\\mathbb R^d$ be bilinear with nonnegative coefficients $c^{(k)}_{i,j}$, so that",
+      "id": "system",
+      "lean_fragment": "  ∀ (d : ℕ) (c : Fin d → Fin d → Fin d → ℝ) (s : Fin d → ℝ),\n    0 < d → (∀ i, 0 < s i) → (∀ k i j, 0 ≤ c k i j) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$(x*y)_k=\\sum_{i,j=1}^d c^{(k)}_{i,j}x_i y_j.$$\nEvaluate each full ordered binary tree with $n$ leaves by placing $s$ at each leaf and applying $*$ to the left and right values at each internal vertex.",
+      "id": "evaluation",
+      "lean_fragment": "noncomputable def BuiLongestChain.evaluate {d : ℕ}\n    (c : Fin d → Fin d → Fin d → ℝ) (s : Fin d → ℝ) :\n    BinaryTree Unit → Fin d → ℝ\n  | .nil => s\n  | .node _ left right => fun k =>\n    ∑ i : Fin d, ∑ j : Fin d,\n      c k i j * BuiLongestChain.evaluate c s left i * BuiLongestChain.evaluate c s right j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $g(n)$ be the largest coordinate among all resulting root values.",
+      "id": "maximum",
+      "lean_fragment": "(∀ n : ℕ, 0 < n → IsGreatest (BuiLongestChain.coordinatesAt c s n) (g n))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The system's growth rate is\n$$\\lambda=\\lim_{n\\to\\infty}g(n)^{1/n}.$$",
+      "id": "growth-rate",
+      "lean_fragment": "Tendsto (fun n : ℕ => Real.rpow (g n) (1 / (n : ℝ))) atTop (𝓝 rate)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The dependency graph has vertices $1,\\ldots,d$. It has a directed edge $k\\to i$ exactly when some $j$ satisfies $c^{(k)}_{i,j}\\ne 0$ or $c^{(k)}_{j,i}\\ne 0$.",
+      "id": "dependency",
+      "lean_fragment": "def BuiLongestChain.edge {d : ℕ} (c : Fin d → Fin d → Fin d → ℝ)\n    (k i : Fin d) : Prop :=\n  ∃ j : Fin d, c k i j ≠ 0 ∨ c k j i ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For distinct strongly connected components $A$ and $B$, write $A<B$ if there is a directed path from a vertex of $B$ to a vertex of $A$. Let $R$ be the greatest integer $r\\ge 0$ for which there is a strictly increasing chain $A_0<\\cdots<A_r$ of components. A chain consisting of one component has length zero.",
+      "id": "component-chain",
+      "lean_fragment": "def BuiLongestChain.componentLT {d : ℕ} (c : Fin d → Fin d → Fin d → ℝ)\n    (i j : Fin d) : Prop :=\n  Relation.ReflTransGen (BuiLongestChain.edge c) j i ∧\n    ¬ Relation.ReflTransGen (BuiLongestChain.edge c) i j\n\n/-- Choose a representative coordinate for each of the r + 1 components in the chain. -/\ndef BuiLongestChain.chainLengths {d : ℕ} (c : Fin d → Fin d → Fin d → ℝ) : Set ℕ :=\n  {r | ∃ v : Fin (r + 1) → Fin d,\n    ∀ i j : Fin (r + 1), i < j → BuiLongestChain.componentLT c (v i) (v j)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Bui conjectures that for every system described below there is a constant $C>0$, depending on the system and independent of $n$, such that\n$$g(n)\\le C\\,n^{2^R}\\lambda^n\\qquad(n\\ge 1).$$",
+      "id": "bound",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 0 < n →\n        g n ≤ C * (n : ℝ) ^ ((2 : ℕ) ^ R) * rate ^ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-05b9407d0e4fcee5ba98b379fc95710f2b2ff0b9",
+  "reading": {
+    "en": {
+      "contribution": "The formalization gives a precise meaning to the attained tree maximum, its growth rate, and the longest chain of dependency components. It states a uniform upper bound with a positive constant determined by the system.",
+      "credit": "Vuong Bui proposed the longest chain upper bound in the introduction to the May 2024 revision of his second paper on the growth of bilinear maps, subtitled Bounds and Orders. The definitions are given in the second section of the same work.",
+      "motivation": "The conjecture asks how the directed dependence between coordinates controls the polynomial factor in the largest possible value of a bilinear tree evaluation.",
+      "statement": "Bui conjectures that for every system described below there is a constant $C>0$, depending on the system and independent of $n$, such that\n$$g(n)\\le C\\,n^{2^R}\\lambda^n\\qquad(n\\ge 1).$$\nHere $R$ is the length of a longest chain in the reachability order on the strongly connected components of the dependency graph.",
+      "title": "Bui’s longest-chain upper-bound conjecture for bilinear growth"
+    },
+    "zh": {
+      "contribution": "形式化明确了树求值的可达最大值、该最大值的增长率以及依赖分量最长链的步数，并要求系统决定的正常数对每个正叶数统一给出上界。",
+      "credit": "Vuong Bui 在二〇二四年五月版《双线性映射的增长（二）：界与阶》的引言提出该上界。系统、增长率和分量偏序的定义见同一论文第二节。",
+      "motivation": "这一猜想研究双线性树求值的最大坐标值，问坐标之间的有向依赖能在多大程度上控制指数增长之外的多项式因子。",
+      "statement": "Bui 猜想，对下述每个系统，都存在一个依赖于系统且与 $n$ 无关的常数 $C>0$，使得\n$$g(n)\\le C\\,n^{2^R}\\lambda^n\\qquad(n\\ge 1).$$\n其中 $R$ 是依赖图的强连通分量按可达性排序所得偏序中的最长链长度。",
+      "title": "Bui 关于双线性增长的最长链上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-175939-BD82-BuiLongestChainUpperBound",
+  "review_scope": {
+    "boundary_cases": "A singleton component chain has length zero. Leaf count one evaluates to the positive seed. The zero map gives zero rate and exposes the one-leaf failure of the all-positive-count statement.",
+    "correspondence": {
+      "conclusion": "Every system has a positive constant independent of the positive number of leaves. The exponent on the leaf count is the power of two whose exponent is the longest chain length. The upper bound multiplies this leaf-count power by the constant and by the growth rate raised to the leaf count.",
+      "correspondence": "Finite indices relabel the source coordinates. Tree recursion gives the set of root values, and the two greatest-value predicates fix the actual coordinate maximum and chain length.",
+      "definitions": "Section Two defines the tensor, ordered tree evaluation, attained coordinate maximum, growth rate, dependence relation, and order of strongly connected components.",
+      "hypotheses": "The dimension is a positive integer, the seed entries are strictly positive reals, and the tensor entries are nonnegative reals.",
+      "reviewer": "site-review-FlB0G18XG5ih4K3qP_1OW5gCx1z4HzPv6_8YDUg64rU",
+      "scope": "Review covers the unnumbered introductory upper bound across all eligible systems. The quantifier over all positive leaf counts follows the nearby Theorem One and the paper’s notation for a uniform constant.",
+      "source_statement": "Page four states Bui’s unnumbered conjecture about a longest chain bound for bilinear growth and explains the depth parameter immediately afterward."
+    },
+    "dependencies": "The tree evaluation supplies the coordinate set and the tensor supplies the edge relation. The greatest chain length, growth limit, and coordinate maximum refer to those same system data.",
+    "domains": "The scalar domain is the real numbers. The dimension, positive leaf counts, and chain lengths are natural numbers. Two finite input indices and one finite output index index the coefficient tensor.",
+    "nonvacuity": "A positive dimension admits both a chain with one component and coordinates to maximize. For each positive leaf count there is a full ordered binary shape, and at a fixed leaf count there are finitely many such shapes.",
+    "preparer": "site-publication-05b9407d0e4fcee5ba98b379fc95710f2b2ff0b9",
+    "reviewer": "site-review-FlB0G18XG5ih4K3qP_1OW5gCx1z4HzPv6_8YDUg64rU",
+    "source_sha256": "7cb4ce542c2ee2ec28aa5ac2241c38f68cd621cd2e1eb3582c9243a3749c6113",
+    "target_digest": "61787bd43f0ba02f105977c846c505e3c1f6bec57501e670b3b9d94617b5141b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vuong Bui"
+    ],
+    "locator": "Section One, printed page four. The unnumbered conjecture beginning “Inspired by the construction, we would conjecture that” and the following explanation of longest-chain length.",
+    "path": "README.md",
+    "prior_credit": "Vuong Bui proposed the bound using the longest chain of dependency components in the cited introduction.",
+    "revision": "05b9407d0e4fcee5ba98b379fc95710f2b2ff0b9",
+    "sha256": "7cb4ce542c2ee2ec28aa5ac2241c38f68cd621cd2e1eb3582c9243a3749c6113"
+  },
+  "source_digest": "7cb4ce542c2ee2ec28aa5ac2241c38f68cd621cd2e1eb3582c9243a3749c6113",
+  "sources": {
+    "README.md": {
+      "sha256": "7cb4ce542c2ee2ec28aa5ac2241c38f68cd621cd2e1eb3582c9243a3749c6113"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Set Topology\nopen scoped BigOperators\n\n/-- Evaluate a bracketing with the seed at each leaf and the tensor product at each node. -/\nnoncomputable def BuiLongestChain.evaluate {d : ℕ}\n    (c : Fin d → Fin d → Fin d → ℝ) (s : Fin d → ℝ) :\n    BinaryTree Unit → Fin d → ℝ\n  | .nil => s\n  | .node _ left right => fun k =>\n    ∑ i : Fin d, ∑ j : Fin d,\n      c k i j * BuiLongestChain.evaluate c s left i * BuiLongestChain.evaluate c s right j\n\ndef BuiLongestChain.coordinatesAt {d : ℕ}\n    (c : Fin d → Fin d → Fin d → ℝ) (s : Fin d → ℝ) (n : ℕ) : Set ℝ :=\n  {x | ∃ t : BinaryTree Unit, t.numLeaves = n ∧\n    ∃ k : Fin d, BuiLongestChain.evaluate c s t k = x}\n\n/-- An output coordinate points to each input coordinate on which it depends. -/\ndef BuiLongestChain.edge {d : ℕ} (c : Fin d → Fin d → Fin d → ℝ)\n    (k i : Fin d) : Prop :=\n  ∃ j : Fin d, c k i j ≠ 0 ∨ c k j i ≠ 0\n\n/-- A strict increase in the component order is reachability in the reverse direction,\nwith the two coordinates in distinct strongly connected components. -/\ndef BuiLongestChain.componentLT {d : ℕ} (c : Fin d → Fin d → Fin d → ℝ)\n    (i j : Fin d) : Prop :=\n  Relation.ReflTransGen (BuiLongestChain.edge c) j i ∧\n    ¬ Relation.ReflTransGen (BuiLongestChain.edge c) i j\n\n/-- Choose a representative coordinate for each of the r + 1 components in the chain. -/\ndef BuiLongestChain.chainLengths {d : ℕ} (c : Fin d → Fin d → Fin d → ℝ) : Set ℕ :=\n  {r | ∃ v : Fin (r + 1) → Fin d,\n    ∀ i j : Fin (r + 1), i < j → BuiLongestChain.componentLT c (v i) (v j)}\n\n/-- Bui's upper-bound conjecture in the introduction of arXiv:2110.15060v4. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (c : Fin d → Fin d → Fin d → ℝ) (s : Fin d → ℝ),\n    0 < d → (∀ i, 0 < s i) → (∀ k i j, 0 ≤ c k i j) →\n    ∃ (g : ℕ → ℝ) (rate : ℝ) (R : ℕ),\n      (∀ n : ℕ, 0 < n → IsGreatest (BuiLongestChain.coordinatesAt c s n) (g n)) ∧\n      Tendsto (fun n : ℕ => Real.rpow (g n) (1 / (n : ℝ))) atTop (𝓝 rate) ∧\n      IsGreatest (BuiLongestChain.chainLengths c) R ∧\n      ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 0 < n →\n        g n ≤ C * (n : ℝ) ^ ((2 : ℕ) ^ R) * rate ^ n\n",
+    "state": "preparing",
+    "target_digest": "61787bd43f0ba02f105977c846c505e3c1f6bec57501e670b3b9d94617b5141b"
+  },
+  "target_id": "proposition"
+}

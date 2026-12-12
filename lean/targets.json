@@ -24,6 +24,30 @@
           "value": "这一猜想用依赖图强连通分量的偏序控制双线性树求值最大值中的多项式增长因子。"
         }
       },
+      "review": {
+        "boundary_cases": "A singleton component chain has length zero. Leaf count one evaluates to the positive seed. The zero map gives zero rate and exposes the one-leaf failure of the all-positive-count statement.",
+        "correspondence": {
+          "conclusion": "Every system has a positive constant independent of the positive number of leaves. The exponent on the leaf count is the power of two whose exponent is the longest chain length. The upper bound multiplies this leaf-count power by the constant and by the growth rate raised to the leaf count.",
+          "correspondence": "Finite indices relabel the source coordinates. Tree recursion gives the set of root values, and the two greatest-value predicates fix the actual coordinate maximum and chain length.",
+          "definitions": "Section Two defines the tensor, ordered tree evaluation, attained coordinate maximum, growth rate, dependence relation, and order of strongly connected components.",
+          "hypotheses": "The dimension is a positive integer, the seed entries are strictly positive reals, and the tensor entries are nonnegative reals.",
+          "reviewer": "site-review-FlB0G18XG5ih4K3qP_1OW5gCx1z4HzPv6_8YDUg64rU",
+          "scope": "Review covers the unnumbered introductory upper bound across all eligible systems. The quantifier over all positive leaf counts follows the nearby Theorem One and the paper’s notation for a uniform constant.",
+          "source_statement": "Page four states Bui’s unnumbered conjecture about a longest chain bound for bilinear growth and explains the depth parameter immediately afterward."
+        },
+        "dependencies": "The tree evaluation supplies the coordinate set and the tensor supplies the edge relation. The greatest chain length, growth limit, and coordinate maximum refer to those same system data.",
+        "domains": "The scalar domain is the real numbers. The dimension, positive leaf counts, and chain lengths are natural numbers. Two finite input indices and one finite output index index the coefficient tensor.",
+        "evidence": {
+          "audit_sha256": "6a4f95eff20d9e584595c102fb64bc98b5f97faa91773b55f9796f0d19a92c51",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4c25ab32c929a62c87dddd267e6b3e03890e29dc486abf2c47840ce731923450"
+        },
+        "nonvacuity": "A positive dimension admits both a chain with one component and coordinates to maximize. For each positive leaf count there is a full ordered binary shape, and at a fixed leaf count there are finitely many such shapes.",
+        "preparer": "site-publication-05b9407d0e4fcee5ba98b379fc95710f2b2ff0b9",
+        "reviewer": "site-review-FlB0G18XG5ih4K3qP_1OW5gCx1z4HzPv6_8YDUg64rU",
+        "source_sha256": "7cb4ce542c2ee2ec28aa5ac2241c38f68cd621cd2e1eb3582c9243a3749c6113",
+        "target_digest": "61787bd43f0ba02f105977c846c505e3c1f6bec57501e670b3b9d94617b5141b"
+      },
       "source": {
         "authors": [
           "Vuong Bui"
@@ -34,7 +58,7 @@
         "revision": "05b9407d0e4fcee5ba98b379fc95710f2b2ff0b9",
         "sha256": "7cb4ce542c2ee2ec28aa5ac2241c38f68cd621cd2e1eb3582c9243a3749c6113"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "61787bd43f0ba02f105977c846c505e3c1f6bec57501e670b3b9d94617b5141b"
     }
   }
