@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one and zero coefficient entries are admissible. Dimension zero is ruled out by strict positivity.",
+      "clause": "system",
+      "conclusion": "The upper bound obligation is imposed on every system that meets these three explicit hypotheses.",
+      "definitions": "A finite coordinate type indexes the coefficient tensor in output, left input, and right input order.",
+      "dependencies": "All coordinates use the same finite index type, and the source one-based labels correspond to the finite type by relabeling.",
+      "hypotheses": "Positive dimension and a strictly positive seed are required, and each coefficient must be nonnegative.",
+      "nonvacuity": "A dimension one system with seed one and zero coefficients satisfies the system hypotheses.",
+      "quantifiers": "The target starts with universal quantifiers over the natural dimension, the real coefficient tensor, and the real seed vector.",
+      "scope_and_credit": "Bui sets the sign restrictions in the introduction and gives the coefficient representation at the start of Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single-leaf shape returns the seed, and the two-leaf shape evaluates the product of the seed with itself.",
+      "clause": "evaluation",
+      "conclusion": "The recursion computes exactly the root vector of the source bracketing, with each input slot retained.",
+      "definitions": "A leaf evaluates to the seed. An internal vertex takes the double finite sum on the left and right subtree evaluations.",
+      "dependencies": "The left and right input indices depend on their respective subtrees. The evaluation is defined before the coordinate set.",
+      "hypotheses": "Every leaf receives the same seed, and all internal vertices use the same coefficient tensor.",
+      "nonvacuity": "A comb shape provides an evaluation for each positive leaf count, including the single-leaf base case.",
+      "quantifiers": "The evaluation is defined for every ordered full binary shape and every output coordinate.",
+      "scope_and_credit": "Section Two gives the tensor formula and identifies its recursive parenthesizations with rooted binary trees on pages four and five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At leaf count one the maximum is the greatest seed entry. Leaf count zero has no greatest-value obligation.",
+      "clause": "maximum",
+      "conclusion": "The greatest-value predicate requires membership and dominance. This makes the maximum attained and unique.",
+      "definitions": "The coordinate set contains each root coordinate produced by a tree with the specified leaf count.",
+      "dependencies": "The coordinate set uses the preceding tree evaluation. The same greatest value determines the rate and appears in the bound.",
+      "hypotheses": "Positive dimension supplies a coordinate, and positive leaf count supplies an admissible tree.",
+      "nonvacuity": "There are finitely many ordered full binary shapes at a fixed positive leaf count and finitely many coordinates.",
+      "quantifiers": "For every positive number of leaves, the proposition requires a greatest real coordinate over all admissible trees and coordinates.",
+      "scope_and_credit": "The largest-entry definition on Bui’s page five maximizes over complete root vectors and all coordinate indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The at-top filter makes the root expression at leaf count zero irrelevant, and a rate of zero is allowed.",
+      "clause": "growth-rate",
+      "conclusion": "Convergence fixes the system rate uniquely and supplies the rate appearing to the power of the leaf count in the inequality.",
+      "definitions": "The sequence takes the real power with exponent the reciprocal of the leaf count, giving the stated root for positive counts.",
+      "dependencies": "The sequence uses the same greatest coordinates as the previous clause and real convergence to the system rate.",
+      "hypotheses": "Nonnegative coefficients and a positive seed give nonnegative evaluations, and hence nonnegative greatest coordinates.",
+      "nonvacuity": "For a dimension one system with a seed of one and a multiplication coefficient of one the root sequence is constantly one.",
+      "quantifiers": "The proposition chooses a single real rate for each system and tests convergence along natural leaf counts tending to infinity.",
+      "scope_and_credit": "Section Two defines the rate on page five and Corollary Two gives a limit result on page ten.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An all-zero coefficient row has no outgoing edges. A nonzero coefficient may give a self-loop.",
+      "clause": "dependency",
+      "conclusion": "The graph records a directed edge from an output to each input on which a term of that output depends.",
+      "definitions": "The two coefficient positions are tested by a disjunction with the output label fixed.",
+      "dependencies": "The directed relation is built from the coefficient tensor and is the relation used by the following reachability clause.",
+      "hypotheses": "Both coefficient tests range over the same finite coordinate type. A zero coefficient gives no edge through that slot.",
+      "nonvacuity": "A nonzero coefficient in a dimension one system supplies a self-loop, while a zero tensor supplies an edgeless graph.",
+      "quantifiers": "Each pair of output and input labels is tested for an edge. There must exist a coordinate in the other input slot.",
+      "scope_and_credit": "The dependency graph is defined at the start of Section Two’s page six passage on strongly connected components.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An edgeless graph or a graph with a single strongly connected component has longest chain length zero.",
+      "clause": "component-chain",
+      "conclusion": "The greatest feasible chain length counts strict transitions. A list with one more component than transitions witnesses it.",
+      "definitions": "The larger component reaches the smaller. Failure of reachability in the other direction expresses distinct components.",
+      "dependencies": "The representative relation is invariant under changing representatives in either strongly connected component. The bound uses its maximum chain length.",
+      "hypotheses": "The dimension is positive and the dependency graph is finite, so there are finitely many components and at least one component.",
+      "nonvacuity": "Choosing any coordinate witnesses a chain of length zero, and distinct components bound the longest length by dimension minus one.",
+      "quantifiers": "For each proposed natural chain length, the target chooses one coordinate for each chain position and checks every increasing pair.",
+      "scope_and_credit": "Bui defines the reachability order on page six and states on page four that the longest length is below the dimension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The introduction’s all-positive-count convention includes one leaf. A zero multiplication gives zero rate and a positive one-leaf maximum.",
+      "clause": "bound",
+      "conclusion": "The inequality places the tree maximum on the lower side and the constant times the polynomial and exponential factors on the upper side.",
+      "definitions": "The exponent on the leaf count is two raised to the longest chain length. The rate is raised to the leaf count.",
+      "dependencies": "The constant is allowed to depend on the system. The expression uses its attained maximum, actual limit, and greatest chain length.",
+      "hypotheses": "The bound uses the stated positive dimension, positive seed, and nonnegative coefficients together with the uniquely specified growth data.",
+      "nonvacuity": "The all-positive-count statement can fail within the admitted domain. The one-leaf obligation tests a genuine instance of the uniform bound.",
+      "quantifiers": "A single positive real constant is chosen after the system and its data are fixed and before quantifying over positive leaf counts.",
+      "scope_and_credit": "Bui proposed this one-sided bound in the unnumbered introduction passage on page four. The later numbered question asks for matching bounds with a shared exponent.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4c25ab32c929a62c87dddd267e6b3e03890e29dc486abf2c47840ce731923450",
+  "repository": "lean4human/L4H-20261212-175939-BD82-BuiLongestChainUpperBound",
+  "reviewer_operation": "site-review-FlB0G18XG5ih4K3qP_1OW5gCx1z4HzPv6_8YDUg64rU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audited clauses cover positive dimension, strictly positive seed entries, nonnegative coefficients, the ordered product evaluation, the coordinate maximum, the growth limit, both input slots of the dependency graph, strict component depth, and the uniform upper inequality. The conjecture paragraph gives the bound and chain parameter on page four. The introduction supplies the convention on constants and Theorem One’s positive leaf range, and Section Two supplies the operative definitions.",
+  "source_digest": "7cb4ce542c2ee2ec28aa5ac2241c38f68cd621cd2e1eb3582c9243a3749c6113",
+  "target_id": "proposition"
+}
